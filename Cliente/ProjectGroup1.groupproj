@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{ACE46556-FB9C-414F-A270-A8C8094BFA15}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="ClientePrueba.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Servidor\ServidorPrueba.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="ClientePrueba">
+        <MSBuild Projects="ClientePrueba.dproj"/>
+    </Target>
+    <Target Name="ClientePrueba:Clean">
+        <MSBuild Projects="ClientePrueba.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ClientePrueba:Make">
+        <MSBuild Projects="ClientePrueba.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ServidorPrueba">
+        <MSBuild Projects="..\Servidor\ServidorPrueba.dproj"/>
+    </Target>
+    <Target Name="ServidorPrueba:Clean">
+        <MSBuild Projects="..\Servidor\ServidorPrueba.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ServidorPrueba:Make">
+        <MSBuild Projects="..\Servidor\ServidorPrueba.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="ClientePrueba;ServidorPrueba"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="ClientePrueba:Clean;ServidorPrueba:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="ClientePrueba:Make;ServidorPrueba:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
