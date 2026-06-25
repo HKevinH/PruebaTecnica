@@ -41,12 +41,3 @@ Aplicacion en Delphi con:
 ## Base de datos
 - El servidor crea o repara automaticamente `BD\prueba.db`.
 - Si quieres crearla manualmente, usa `BD\script_bd.sql`.
-
-## Notas
-- Si ves `Ruta no encontrada`, normalmente significa que el servidor no esta ejecutandose o que estas usando un exe viejo.
-- Si Delphi muestra mensajes de archivos generados viejos, haz `Clean` y luego `Build`.
-
-## Entrega
-- Adjunta el codigo fuente de `Cliente` y `Servidor`.
-- Adjunta `BD\script_bd.sql`.
-- Si te lo piden, adjunta tambien `BD\prueba.db`.
